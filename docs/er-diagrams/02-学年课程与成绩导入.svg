@@ -1,0 +1,607 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1634" height="1368" viewBox="0 0 1634 1368">
+<defs>
+<marker id="arr-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c5c"/>
+</marker>
+<marker id="arr-dashed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b3e96"/>
+</marker>
+<filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%">
+  <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+</filter>
+</defs>
+<rect width="1634" height="1368" fill="#f3f5f7"/>
+<text x="40" y="38" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11" letter-spacing="1.2" fill="#64748b">MARKING SYSTEM V2 / ACADEMIC &amp; SCORES · ERD</text>
+<text x="40" y="70" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="800" fill="#0f172a">学年、课程与成绩导入（重构目标版）</text>
+<text x="1594" y="44" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">重构目标版 / 9 张核心表 · 76 个字段 · 10 条关联</text>
+<text x="1594" y="68" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600"><tspan fill="#c2593f">△ 科目与成绩表命名规范化</tspan><tspan fill="#64748b">   </tspan><tspan fill="#0f766e">■ 核心业务表</tspan><tspan fill="#64748b">   </tspan><tspan fill="#6d28d9">■ 规则/配置表</tspan></text>
+<rect x="40.0" y="92" width="506.0" height="84" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1"/>
+<text x="56.0" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">科目与成绩表正名</text>
+<text x="530.0" y="117" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11" font-weight="600" fill="#c2593f">subjects / subject_scores</text>
+<text x="56.0" y="141" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#334155">删除历史遗留旧 subjects 表，将现用 subject_rain 正式更名为 subjects。</text>
+<text x="56.0" y="160" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#64748b">将 subject_score_rain 更名为 subject_scores，语义彻底清晰。</text>
+<rect x="564.0" y="92" width="506.0" height="84" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1"/>
+<text x="580.0" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">三育基础成绩</text>
+<text x="1054.0" y="117" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11" font-weight="600" fill="#0f766e">moral / intellectual / physical</text>
+<text x="580.0" y="141" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#334155">德育、智育、体育按 student_id + 学年维度记录，支撑本科三育核算。</text>
+<text x="580.0" y="160" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#64748b">研究生场景下体育成绩可留空，权重设为 0 即可兼容。</text>
+<rect x="1088.0" y="92" width="506.0" height="84" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1"/>
+<text x="1104.0" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">批量导入审计闭环</text>
+<text x="1578.0" y="117" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11" font-weight="600" fill="#6d28d9">score_import_batch → item</text>
+<text x="1104.0" y="141" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#334155">完整保留 Excel 批量导入批次、逐行明细与资源明细，支持失败溯源。</text>
+<text x="1104.0" y="160" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#64748b">本科与研究生课程成绩导入共用同一套导入流水线。</text>
+<text x="40" y="198" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#64748b">实线为外键关联，虚线为业务引用；橙底为研究生预留新增字段，浅绿底为关键主/外键字段。</text>
+<text x="1594" y="198" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#64748b"><tspan font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-weight="700" fill="#0f172a">PK</tspan> 主键   <tspan font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-weight="700" fill="#0f172a">FK</tspan> 外键   <tspan font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-weight="700" fill="#0f172a">UK</tspan> 唯一键   <tspan font-weight="700" fill="#c2593f">+ 新增</tspan> 研究生扩展</text>
+<clipPath id="clip_students"><rect x="40" y="220" width="345" height="144" rx="7"/></clipPath>
+<rect x="40" y="220" width="345" height="144" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 3" filter="url(#card-shadow)"/>
+<g clip-path="url(#clip_students)">
+<rect x="40" y="220" width="345" height="48" fill="#334155"/>
+<text x="52" y="240" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff">学生信息 [跨模块引用]</text>
+<text x="373" y="239" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#cbd5e1">11 个字段</text>
+<text x="52" y="258" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.8" font-weight="600" fill="#e2e8f0">students</text>
+<rect x="40" y="268" width="345" height="22" fill="#ffffff"/>
+<line x1="40" y1="268" x2="385" y2="268" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="50" y="283" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#0f5c5c">PK</text>
+<text x="83" y="283" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">id</text>
+<text x="226" y="283" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">主键编号</text>
+<text x="375" y="283" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="40" y="290" width="345" height="22" fill="#f8fafc"/>
+<line x1="40" y1="290" x2="385" y2="290" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="50" y="305" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#6d28d9">UK</text>
+<text x="83" y="305" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">student_no</text>
+<text x="226" y="305" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学号</text>
+<text x="375" y="305" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(255)</text>
+<rect x="40" y="312" width="345" height="22" fill="#ffffff"/>
+<line x1="40" y1="312" x2="385" y2="312" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="327" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">name</text>
+<text x="226" y="327" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">名称</text>
+<text x="375" y="327" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(255)</text>
+<rect x="40" y="334" width="345" height="24" fill="#f8fafc"/>
+<line x1="40" y1="334" x2="385" y2="334" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="212.5" y="349" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">… 其余 8 个业务字段（共 11 个）</text>
+</g>
+<rect x="40" y="220" width="345" height="144" rx="7" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 3"/>
+<clipPath id="clip_moral_education"><rect x="40" y="396" width="345" height="274" rx="7"/></clipPath>
+<rect x="40" y="396" width="345" height="274" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.2" filter="url(#card-shadow)"/>
+<g clip-path="url(#clip_moral_education)">
+<rect x="40" y="396" width="345" height="48" fill="#0f5c5c"/>
+<text x="52" y="416" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff">德育成绩</text>
+<text x="373" y="415" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#cbd5e1">10 个字段</text>
+<text x="52" y="434" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.8" font-weight="600" fill="#e2e8f0">moral_education</text>
+<rect x="40" y="444" width="345" height="22" fill="#e6f4ee"/>
+<line x1="40" y1="444" x2="385" y2="444" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="50" y="459" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#0f5c5c">PK</text>
+<text x="83" y="459" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">id</text>
+<text x="226" y="459" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">主键编号</text>
+<text x="375" y="459" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="40" y="466" width="345" height="22" fill="#e6f4ee"/>
+<line x1="40" y1="466" x2="385" y2="466" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="50" y="481" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="83" y="481" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">student_id</text>
+<text x="226" y="481" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学生编号</text>
+<text x="375" y="481" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="40" y="488" width="345" height="22" fill="#ffffff"/>
+<line x1="40" y1="488" x2="385" y2="488" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="503" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">activity_score</text>
+<text x="226" y="503" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">activit分</text>
+<text x="375" y="503" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="40" y="510" width="345" height="22" fill="#f8fafc"/>
+<line x1="40" y1="510" x2="385" y2="510" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="525" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">second_class_score</text>
+<text x="226" y="525" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">second 分</text>
+<text x="375" y="525" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="40" y="532" width="345" height="22" fill="#ffffff"/>
+<line x1="40" y1="532" x2="385" y2="532" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="547" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">bonus_score</text>
+<text x="226" y="547" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">bonus分</text>
+<text x="375" y="547" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="40" y="554" width="345" height="22" fill="#f8fafc"/>
+<line x1="40" y1="554" x2="385" y2="554" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="569" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">total_score</text>
+<text x="226" y="569" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">总分</text>
+<text x="375" y="569" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="40" y="576" width="345" height="22" fill="#ffffff"/>
+<line x1="40" y1="576" x2="385" y2="576" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="591" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">semester</text>
+<text x="226" y="591" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学期</text>
+<text x="375" y="591" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(255)</text>
+<rect x="40" y="598" width="345" height="22" fill="#f8fafc"/>
+<line x1="40" y1="598" x2="385" y2="598" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="613" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">academic_year</text>
+<text x="226" y="613" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学年</text>
+<text x="375" y="613" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(30)</text>
+<rect x="40" y="620" width="345" height="22" fill="#ffffff"/>
+<line x1="40" y1="620" x2="385" y2="620" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="635" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">created_at</text>
+<text x="226" y="635" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">创建时间</text>
+<text x="375" y="635" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+<rect x="40" y="642" width="345" height="22" fill="#f8fafc"/>
+<line x1="40" y1="642" x2="385" y2="642" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="657" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">updated_at</text>
+<text x="226" y="657" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">更新时间</text>
+<text x="375" y="657" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+</g>
+<rect x="40" y="396" width="345" height="274" rx="7" fill="none" stroke="#d8e0e8" stroke-width="1.2"/>
+<clipPath id="clip_intellectual_education"><rect x="40" y="702" width="345" height="230" rx="7"/></clipPath>
+<rect x="40" y="702" width="345" height="230" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.2" filter="url(#card-shadow)"/>
+<g clip-path="url(#clip_intellectual_education)">
+<rect x="40" y="702" width="345" height="48" fill="#0f5c5c"/>
+<text x="52" y="722" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff">智育成绩</text>
+<text x="373" y="721" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#cbd5e1">8 个字段</text>
+<text x="52" y="740" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.8" font-weight="600" fill="#e2e8f0">intellectual_education</text>
+<rect x="40" y="750" width="345" height="22" fill="#e6f4ee"/>
+<line x1="40" y1="750" x2="385" y2="750" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="50" y="765" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#0f5c5c">PK</text>
+<text x="83" y="765" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">id</text>
+<text x="226" y="765" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">主键编号</text>
+<text x="375" y="765" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="40" y="772" width="345" height="22" fill="#e6f4ee"/>
+<line x1="40" y1="772" x2="385" y2="772" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="50" y="787" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="83" y="787" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">student_id</text>
+<text x="226" y="787" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学生编号</text>
+<text x="375" y="787" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="40" y="794" width="345" height="22" fill="#ffffff"/>
+<line x1="40" y1="794" x2="385" y2="794" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="809" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">course_score</text>
+<text x="226" y="809" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">course分</text>
+<text x="375" y="809" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="40" y="816" width="345" height="22" fill="#f8fafc"/>
+<line x1="40" y1="816" x2="385" y2="816" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="831" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">bonus_score</text>
+<text x="226" y="831" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">bonus分</text>
+<text x="375" y="831" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="40" y="838" width="345" height="22" fill="#ffffff"/>
+<line x1="40" y1="838" x2="385" y2="838" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="853" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">total_score</text>
+<text x="226" y="853" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">总分</text>
+<text x="375" y="853" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="40" y="860" width="345" height="22" fill="#f8fafc"/>
+<line x1="40" y1="860" x2="385" y2="860" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="875" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">semester</text>
+<text x="226" y="875" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学期</text>
+<text x="375" y="875" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(255)</text>
+<rect x="40" y="882" width="345" height="22" fill="#ffffff"/>
+<line x1="40" y1="882" x2="385" y2="882" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="897" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">created_at</text>
+<text x="226" y="897" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">创建时间</text>
+<text x="375" y="897" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+<rect x="40" y="904" width="345" height="22" fill="#f8fafc"/>
+<line x1="40" y1="904" x2="385" y2="904" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="83" y="919" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">updated_at</text>
+<text x="226" y="919" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">更新时间</text>
+<text x="375" y="919" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+</g>
+<rect x="40" y="702" width="345" height="230" rx="7" fill="none" stroke="#d8e0e8" stroke-width="1.2"/>
+<clipPath id="clip_physical_education"><rect x="443" y="220" width="345" height="252" rx="7"/></clipPath>
+<rect x="443" y="220" width="345" height="252" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.2" filter="url(#card-shadow)"/>
+<g clip-path="url(#clip_physical_education)">
+<rect x="443" y="220" width="345" height="48" fill="#0f5c5c"/>
+<text x="455" y="240" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff">体育成绩</text>
+<text x="776" y="239" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#cbd5e1">9 个字段</text>
+<text x="455" y="258" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.8" font-weight="600" fill="#e2e8f0">physical_education</text>
+<rect x="443" y="268" width="345" height="22" fill="#e6f4ee"/>
+<line x1="443" y1="268" x2="788" y2="268" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="453" y="283" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#0f5c5c">PK</text>
+<text x="486" y="283" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">id</text>
+<text x="629" y="283" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">主键编号</text>
+<text x="778" y="283" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="443" y="290" width="345" height="22" fill="#e6f4ee"/>
+<line x1="443" y1="290" x2="788" y2="290" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="453" y="305" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="486" y="305" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">student_id</text>
+<text x="629" y="305" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学生编号</text>
+<text x="778" y="305" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="443" y="312" width="345" height="22" fill="#ffffff"/>
+<line x1="443" y1="312" x2="788" y2="312" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="486" y="327" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">raw_score</text>
+<text x="629" y="327" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">raw分</text>
+<text x="778" y="327" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="443" y="334" width="345" height="22" fill="#f8fafc"/>
+<line x1="443" y1="334" x2="788" y2="334" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="486" y="349" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">percentage</text>
+<text x="629" y="349" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">percentage</text>
+<text x="778" y="349" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="443" y="356" width="345" height="22" fill="#ffffff"/>
+<line x1="443" y1="356" x2="788" y2="356" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="486" y="371" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">bonus_score</text>
+<text x="629" y="371" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">bonus分</text>
+<text x="778" y="371" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="443" y="378" width="345" height="22" fill="#f8fafc"/>
+<line x1="443" y1="378" x2="788" y2="378" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="486" y="393" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">total_score</text>
+<text x="629" y="393" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">总分</text>
+<text x="778" y="393" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="443" y="400" width="345" height="22" fill="#ffffff"/>
+<line x1="443" y1="400" x2="788" y2="400" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="486" y="415" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">semester</text>
+<text x="629" y="415" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学期</text>
+<text x="778" y="415" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(255)</text>
+<rect x="443" y="422" width="345" height="22" fill="#f8fafc"/>
+<line x1="443" y1="422" x2="788" y2="422" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="486" y="437" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">created_at</text>
+<text x="629" y="437" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">创建时间</text>
+<text x="778" y="437" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+<rect x="443" y="444" width="345" height="22" fill="#ffffff"/>
+<line x1="443" y1="444" x2="788" y2="444" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="486" y="459" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">updated_at</text>
+<text x="629" y="459" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">更新时间</text>
+<text x="778" y="459" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+</g>
+<rect x="443" y="220" width="345" height="252" rx="7" fill="none" stroke="#d8e0e8" stroke-width="1.2"/>
+<clipPath id="clip_subject_scores"><rect x="443" y="504" width="345" height="230" rx="7"/></clipPath>
+<rect x="443" y="504" width="345" height="230" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.2" filter="url(#card-shadow)"/>
+<g clip-path="url(#clip_subject_scores)">
+<rect x="443" y="504" width="345" height="48" fill="#5b3e96"/>
+<text x="455" y="524" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#ffffff">单科成绩（原 subject_score_rain）</text>
+<text x="776" y="523" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#cbd5e1">8 个字段</text>
+<text x="455" y="542" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.8" font-weight="600" fill="#e2e8f0">subject_scores</text>
+<rect x="443" y="552" width="345" height="22" fill="#e6f4ee"/>
+<line x1="443" y1="552" x2="788" y2="552" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="453" y="567" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#0f5c5c">PK</text>
+<text x="486" y="567" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">id</text>
+<text x="629" y="567" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">主键编号</text>
+<text x="778" y="567" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="443" y="574" width="345" height="22" fill="#e6f4ee"/>
+<line x1="443" y1="574" x2="788" y2="574" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="453" y="589" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK/UK</text>
+<text x="486" y="589" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">student_id</text>
+<text x="629" y="589" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学生编号</text>
+<text x="778" y="589" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="443" y="596" width="345" height="22" fill="#e6f4ee"/>
+<line x1="443" y1="596" x2="788" y2="596" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="453" y="611" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="486" y="611" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">user_id</text>
+<text x="629" y="611" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">用户编号</text>
+<text x="778" y="611" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="443" y="618" width="345" height="22" fill="#e6f4ee"/>
+<line x1="443" y1="618" x2="788" y2="618" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="453" y="633" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK/UK</text>
+<text x="486" y="633" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">subject_id</text>
+<text x="629" y="633" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">科目编号</text>
+<text x="778" y="633" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="443" y="640" width="345" height="22" fill="#ffffff"/>
+<line x1="443" y1="640" x2="788" y2="640" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="486" y="655" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">score</text>
+<text x="629" y="655" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">分值/成绩</text>
+<text x="778" y="655" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="443" y="662" width="345" height="22" fill="#e6f4ee"/>
+<line x1="443" y1="662" x2="788" y2="662" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="453" y="677" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#6d28d9">UK</text>
+<text x="486" y="677" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">semester</text>
+<text x="629" y="677" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学期</text>
+<text x="778" y="677" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(255)</text>
+<rect x="443" y="684" width="345" height="22" fill="#ffffff"/>
+<line x1="443" y1="684" x2="788" y2="684" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="486" y="699" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">created_at</text>
+<text x="629" y="699" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">创建时间</text>
+<text x="778" y="699" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+<rect x="443" y="706" width="345" height="22" fill="#f8fafc"/>
+<line x1="443" y1="706" x2="788" y2="706" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="486" y="721" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">updated_at</text>
+<text x="629" y="721" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">更新时间</text>
+<text x="778" y="721" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+</g>
+<rect x="443" y="504" width="345" height="230" rx="7" fill="none" stroke="#d8e0e8" stroke-width="1.2"/>
+<clipPath id="clip_subjects"><rect x="846" y="220" width="345" height="164" rx="7"/></clipPath>
+<rect x="846" y="220" width="345" height="164" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.2" filter="url(#card-shadow)"/>
+<g clip-path="url(#clip_subjects)">
+<rect x="846" y="220" width="345" height="48" fill="#5b3e96"/>
+<text x="858" y="240" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#ffffff">科目主表（原 subject_rain）</text>
+<text x="1179" y="239" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#cbd5e1">5 个字段</text>
+<text x="858" y="258" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.8" font-weight="600" fill="#e2e8f0">subjects</text>
+<rect x="846" y="268" width="345" height="22" fill="#e6f4ee"/>
+<line x1="846" y1="268" x2="1191" y2="268" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="856" y="283" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#0f5c5c">PK</text>
+<text x="889" y="283" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">id</text>
+<text x="1032" y="283" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">主键编号</text>
+<text x="1181" y="283" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="846" y="290" width="345" height="22" fill="#e6f4ee"/>
+<line x1="846" y1="290" x2="1191" y2="290" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="856" y="305" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#6d28d9">UK</text>
+<text x="889" y="305" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">subject_name</text>
+<text x="1032" y="305" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">科目名称</text>
+<text x="1181" y="305" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(255)</text>
+<rect x="846" y="312" width="345" height="22" fill="#ffffff"/>
+<line x1="846" y1="312" x2="1191" y2="312" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="889" y="327" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">category</text>
+<text x="1032" y="327" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">默认是科目项</text>
+<text x="1181" y="327" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">category</text>
+<rect x="846" y="334" width="345" height="22" fill="#f8fafc"/>
+<line x1="846" y1="334" x2="1191" y2="334" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="889" y="349" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">deleted</text>
+<text x="1032" y="349" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">默认未删除</text>
+<text x="1181" y="349" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">boolean</text>
+<rect x="846" y="356" width="345" height="22" fill="#ffffff"/>
+<line x1="846" y1="356" x2="1191" y2="356" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="889" y="371" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">deleted_at</text>
+<text x="1032" y="371" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">删除时间</text>
+<text x="1181" y="371" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+</g>
+<rect x="846" y="220" width="345" height="164" rx="7" fill="none" stroke="#d8e0e8" stroke-width="1.2"/>
+<clipPath id="clip_academic_years"><rect x="846" y="416" width="345" height="186" rx="7"/></clipPath>
+<rect x="846" y="416" width="345" height="186" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.2" filter="url(#card-shadow)"/>
+<g clip-path="url(#clip_academic_years)">
+<rect x="846" y="416" width="345" height="48" fill="#1b2838"/>
+<text x="858" y="436" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff">学年</text>
+<text x="1179" y="435" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#cbd5e1">6 个字段</text>
+<text x="858" y="454" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.8" font-weight="600" fill="#e2e8f0">academic_years</text>
+<rect x="846" y="464" width="345" height="22" fill="#e6f4ee"/>
+<line x1="846" y1="464" x2="1191" y2="464" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="856" y="479" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#0f5c5c">PK</text>
+<text x="889" y="479" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">id</text>
+<text x="1032" y="479" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">主键编号</text>
+<text x="1181" y="479" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="846" y="486" width="345" height="22" fill="#e6f4ee"/>
+<line x1="846" y1="486" x2="1191" y2="486" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="856" y="501" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#6d28d9">UK</text>
+<text x="889" y="501" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">name</text>
+<text x="1032" y="501" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">名称</text>
+<text x="1181" y="501" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(20)</text>
+<rect x="846" y="508" width="345" height="22" fill="#ffffff"/>
+<line x1="846" y1="508" x2="1191" y2="508" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="889" y="523" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">status</text>
+<text x="1032" y="523" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">状态</text>
+<text x="1181" y="523" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(20)</text>
+<rect x="846" y="530" width="345" height="22" fill="#f8fafc"/>
+<line x1="846" y1="530" x2="1191" y2="530" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="889" y="545" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">is_current</text>
+<text x="1032" y="545" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">是否当前</text>
+<text x="1181" y="545" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">boolean</text>
+<rect x="846" y="552" width="345" height="22" fill="#ffffff"/>
+<line x1="846" y1="552" x2="1191" y2="552" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="889" y="567" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">created_at</text>
+<text x="1032" y="567" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">创建时间</text>
+<text x="1181" y="567" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+<rect x="846" y="574" width="345" height="22" fill="#f8fafc"/>
+<line x1="846" y1="574" x2="1191" y2="574" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="889" y="589" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">updated_at</text>
+<text x="1032" y="589" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">更新时间</text>
+<text x="1181" y="589" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+</g>
+<rect x="846" y="416" width="345" height="186" rx="7" fill="none" stroke="#d8e0e8" stroke-width="1.2"/>
+<clipPath id="clip_users"><rect x="1249" y="220" width="345" height="144" rx="7"/></clipPath>
+<rect x="1249" y="220" width="345" height="144" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 3" filter="url(#card-shadow)"/>
+<g clip-path="url(#clip_users)">
+<rect x="1249" y="220" width="345" height="48" fill="#334155"/>
+<text x="1261" y="240" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff">用户账号 [跨模块引用]</text>
+<text x="1582" y="239" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#cbd5e1">14 个字段</text>
+<text x="1261" y="258" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.8" font-weight="600" fill="#e2e8f0">users</text>
+<rect x="1249" y="268" width="345" height="22" fill="#ffffff"/>
+<line x1="1249" y1="268" x2="1594" y2="268" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="283" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#0f5c5c">PK</text>
+<text x="1292" y="283" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">id</text>
+<text x="1435" y="283" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">主键编号</text>
+<text x="1584" y="283" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="1249" y="290" width="345" height="22" fill="#f8fafc"/>
+<line x1="1249" y1="290" x2="1594" y2="290" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="305" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#6d28d9">UK</text>
+<text x="1292" y="305" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">username</text>
+<text x="1435" y="305" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">登录账号</text>
+<text x="1584" y="305" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(255)</text>
+<rect x="1249" y="312" width="345" height="22" fill="#ffffff"/>
+<line x1="1249" y1="312" x2="1594" y2="312" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="327" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">student_no</text>
+<text x="1435" y="327" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学号</text>
+<text x="1584" y="327" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(255)</text>
+<rect x="1249" y="334" width="345" height="24" fill="#f8fafc"/>
+<line x1="1249" y1="334" x2="1594" y2="334" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="1421.5" y="349" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">… 其余 11 个业务字段（共 14 个）</text>
+</g>
+<rect x="1249" y="220" width="345" height="144" rx="7" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 3"/>
+<clipPath id="clip_score_import_batch"><rect x="1249" y="396" width="345" height="318" rx="7"/></clipPath>
+<rect x="1249" y="396" width="345" height="318" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.2" filter="url(#card-shadow)"/>
+<g clip-path="url(#clip_score_import_batch)">
+<rect x="1249" y="396" width="345" height="48" fill="#1b2838"/>
+<text x="1261" y="416" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff">成绩导入批次</text>
+<text x="1582" y="415" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#cbd5e1">12 个字段</text>
+<text x="1261" y="434" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.8" font-weight="600" fill="#e2e8f0">score_import_batch</text>
+<rect x="1249" y="444" width="345" height="22" fill="#e6f4ee"/>
+<line x1="1249" y1="444" x2="1594" y2="444" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="459" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#0f5c5c">PK</text>
+<text x="1292" y="459" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">id</text>
+<text x="1435" y="459" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">主键编号</text>
+<text x="1584" y="459" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(64)</text>
+<rect x="1249" y="466" width="345" height="22" fill="#f8fafc"/>
+<line x1="1249" y1="466" x2="1594" y2="466" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="481" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">semester</text>
+<text x="1435" y="481" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学期</text>
+<text x="1584" y="481" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(30)</text>
+<rect x="1249" y="488" width="345" height="22" fill="#ffffff"/>
+<line x1="1249" y1="488" x2="1594" y2="488" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="503" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">class_name</text>
+<text x="1435" y="503" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">班级名称</text>
+<text x="1584" y="503" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(100)</text>
+<rect x="1249" y="510" width="345" height="22" fill="#f8fafc"/>
+<line x1="1249" y1="510" x2="1594" y2="510" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="525" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">created_score_count</text>
+<text x="1435" y="525" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">created数</text>
+<text x="1584" y="525" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">integer</text>
+<rect x="1249" y="532" width="345" height="22" fill="#ffffff"/>
+<line x1="1249" y1="532" x2="1594" y2="532" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="547" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">updated_score_count</text>
+<text x="1435" y="547" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">updated数</text>
+<text x="1584" y="547" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">integer</text>
+<rect x="1249" y="554" width="345" height="22" fill="#f8fafc"/>
+<line x1="1249" y1="554" x2="1594" y2="554" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="569" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">unchanged_score_count</text>
+<text x="1435" y="569" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">unchang数</text>
+<text x="1584" y="569" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">integer</text>
+<rect x="1249" y="576" width="345" height="22" fill="#ffffff"/>
+<line x1="1249" y1="576" x2="1594" y2="576" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="591" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">error_count</text>
+<text x="1435" y="591" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">error数</text>
+<text x="1584" y="591" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">integer</text>
+<rect x="1249" y="598" width="345" height="22" fill="#f8fafc"/>
+<line x1="1249" y1="598" x2="1594" y2="598" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="613" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">undone</text>
+<text x="1435" y="613" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">undone</text>
+<text x="1584" y="613" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">boolean</text>
+<rect x="1249" y="620" width="345" height="22" fill="#e6f4ee"/>
+<line x1="1249" y1="620" x2="1594" y2="620" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="635" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1292" y="635" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">created_by_user_id</text>
+<text x="1435" y="635" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">创建用户编号</text>
+<text x="1584" y="635" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="1249" y="642" width="345" height="22" fill="#f8fafc"/>
+<line x1="1249" y1="642" x2="1594" y2="642" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="657" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">created_by_name</text>
+<text x="1435" y="657" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">created by</text>
+<text x="1584" y="657" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(100)</text>
+<rect x="1249" y="664" width="345" height="22" fill="#ffffff"/>
+<line x1="1249" y1="664" x2="1594" y2="664" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="679" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">created_by_role</text>
+<text x="1435" y="679" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">created by</text>
+<text x="1584" y="679" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(30)</text>
+<rect x="1249" y="686" width="345" height="22" fill="#f8fafc"/>
+<line x1="1249" y1="686" x2="1594" y2="686" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="701" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">created_at</text>
+<text x="1435" y="701" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">创建时间</text>
+<text x="1584" y="701" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+</g>
+<rect x="1249" y="396" width="345" height="318" rx="7" fill="none" stroke="#d8e0e8" stroke-width="1.2"/>
+<clipPath id="clip_score_import_item"><rect x="1249" y="746" width="345" height="318" rx="7"/></clipPath>
+<rect x="1249" y="746" width="345" height="318" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.2" filter="url(#card-shadow)"/>
+<g clip-path="url(#clip_score_import_item)">
+<rect x="1249" y="746" width="345" height="48" fill="#1b2838"/>
+<text x="1261" y="766" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff">成绩导入明细</text>
+<text x="1582" y="765" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#cbd5e1">12 个字段</text>
+<text x="1261" y="784" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.8" font-weight="600" fill="#e2e8f0">score_import_item</text>
+<rect x="1249" y="794" width="345" height="22" fill="#e6f4ee"/>
+<line x1="1249" y1="794" x2="1594" y2="794" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="809" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#0f5c5c">PK</text>
+<text x="1292" y="809" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">id</text>
+<text x="1435" y="809" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">主键编号</text>
+<text x="1584" y="809" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="1249" y="816" width="345" height="22" fill="#e6f4ee"/>
+<line x1="1249" y1="816" x2="1594" y2="816" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="831" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1292" y="831" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">batch_id</text>
+<text x="1435" y="831" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">导入批次编号</text>
+<text x="1584" y="831" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(64)</text>
+<rect x="1249" y="838" width="345" height="22" fill="#e6f4ee"/>
+<line x1="1249" y1="838" x2="1594" y2="838" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="853" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1292" y="853" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">score_id</text>
+<text x="1435" y="853" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">成绩记录编号</text>
+<text x="1584" y="853" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="1249" y="860" width="345" height="22" fill="#f8fafc"/>
+<line x1="1249" y1="860" x2="1594" y2="860" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="875" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">action_type</text>
+<text x="1435" y="875" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">action typ</text>
+<text x="1584" y="875" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">actiontype</text>
+<rect x="1249" y="882" width="345" height="22" fill="#ffffff"/>
+<line x1="1249" y1="882" x2="1594" y2="882" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="897" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">previous_score</text>
+<text x="1435" y="897" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">previou分</text>
+<text x="1584" y="897" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="1249" y="904" width="345" height="22" fill="#f8fafc"/>
+<line x1="1249" y1="904" x2="1594" y2="904" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="919" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">current_score</text>
+<text x="1435" y="919" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">current分</text>
+<text x="1584" y="919" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">double</text>
+<rect x="1249" y="926" width="345" height="22" fill="#e6f4ee"/>
+<line x1="1249" y1="926" x2="1594" y2="926" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="941" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1292" y="941" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">student_id</text>
+<text x="1435" y="941" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学生编号</text>
+<text x="1584" y="941" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="1249" y="948" width="345" height="22" fill="#e6f4ee"/>
+<line x1="1249" y1="948" x2="1594" y2="948" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="963" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1292" y="963" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">user_id</text>
+<text x="1435" y="963" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">用户编号</text>
+<text x="1584" y="963" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="1249" y="970" width="345" height="22" fill="#e6f4ee"/>
+<line x1="1249" y1="970" x2="1594" y2="970" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="985" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1292" y="985" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">subject_id</text>
+<text x="1435" y="985" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">科目编号</text>
+<text x="1584" y="985" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="1249" y="992" width="345" height="22" fill="#f8fafc"/>
+<line x1="1249" y1="992" x2="1594" y2="992" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="1007" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">semester</text>
+<text x="1435" y="1007" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">学期</text>
+<text x="1584" y="1007" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(30)</text>
+<rect x="1249" y="1014" width="345" height="22" fill="#ffffff"/>
+<line x1="1249" y1="1014" x2="1594" y2="1014" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="1029" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">subject_name</text>
+<text x="1435" y="1029" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">科目名称</text>
+<text x="1584" y="1029" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(200)</text>
+<rect x="1249" y="1036" width="345" height="22" fill="#f8fafc"/>
+<line x1="1249" y1="1036" x2="1594" y2="1036" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="1051" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">created_at</text>
+<text x="1435" y="1051" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">创建时间</text>
+<text x="1584" y="1051" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+</g>
+<rect x="1249" y="746" width="345" height="318" rx="7" fill="none" stroke="#d8e0e8" stroke-width="1.2"/>
+<clipPath id="clip_score_import_resource_item"><rect x="1249" y="1096" width="345" height="186" rx="7"/></clipPath>
+<rect x="1249" y="1096" width="345" height="186" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.2" filter="url(#card-shadow)"/>
+<g clip-path="url(#clip_score_import_resource_item)">
+<rect x="1249" y="1096" width="345" height="48" fill="#334155"/>
+<text x="1261" y="1116" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#ffffff">导入资源明细</text>
+<text x="1582" y="1115" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#cbd5e1">6 个字段</text>
+<text x="1261" y="1134" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.8" font-weight="600" fill="#e2e8f0">score_import_resource_item</text>
+<rect x="1249" y="1144" width="345" height="22" fill="#e6f4ee"/>
+<line x1="1249" y1="1144" x2="1594" y2="1144" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="1159" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#0f5c5c">PK</text>
+<text x="1292" y="1159" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">id</text>
+<text x="1435" y="1159" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">主键编号</text>
+<text x="1584" y="1159" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="1249" y="1166" width="345" height="22" fill="#e6f4ee"/>
+<line x1="1249" y1="1166" x2="1594" y2="1166" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="1181" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1292" y="1181" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">batch_id</text>
+<text x="1435" y="1181" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">导入批次编号</text>
+<text x="1584" y="1181" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(64)</text>
+<rect x="1249" y="1188" width="345" height="22" fill="#ffffff"/>
+<line x1="1249" y1="1188" x2="1594" y2="1188" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="1203" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">resource_type</text>
+<text x="1435" y="1203" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">resource t</text>
+<text x="1584" y="1203" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">resourcetype</text>
+<rect x="1249" y="1210" width="345" height="22" fill="#e6f4ee"/>
+<line x1="1249" y1="1210" x2="1594" y2="1210" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1259" y="1225" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1292" y="1225" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="700" fill="#0f172a">resource_id</text>
+<text x="1435" y="1225" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">资源编号</text>
+<text x="1584" y="1225" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">bigint</text>
+<rect x="1249" y="1232" width="345" height="22" fill="#ffffff"/>
+<line x1="1249" y1="1232" x2="1594" y2="1232" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="1247" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">resource_name</text>
+<text x="1435" y="1247" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">resource n</text>
+<text x="1584" y="1247" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">varchar(200)</text>
+<rect x="1249" y="1254" width="345" height="22" fill="#f8fafc"/>
+<line x1="1249" y1="1254" x2="1594" y2="1254" stroke="#e8eef3" stroke-width="0.7"/>
+<text x="1292" y="1269" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.1" font-weight="400" fill="#334155">created_at</text>
+<text x="1435" y="1269" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b">创建时间</text>
+<text x="1584" y="1269" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="9.2" fill="#94a3b8">datetime</text>
+</g>
+<rect x="1249" y="1096" width="345" height="186" rx="7" fill="none" stroke="#d8e0e8" stroke-width="1.2"/>
+<rect x="846" y="634" width="345" height="78" rx="7" fill="#ffffff" stroke="#d8e0e8" stroke-width="1"/>
+<rect x="846" y="644" width="3.5" height="58" rx="2" fill="#c2593f"/>
+<text x="860" y="658" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#c2593f">△ 表名规范化对照</text>
+<text x="860" y="679" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155">原 subject_rain → subjects；原 subject_score_rain → subject_scores。</text>
+<text x="860" y="697" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748b">原闲置的旧 subjects 表已从重构清单中彻底移除。</text>
+<circle cx="443.0" cy="585.0" r="2.6" fill="#0f5c5c"/>
+<path d="M 443.0 585.0 L 398.0 585.0 L 398.0 279.0 L 385.0 279.0" fill="none" stroke="#0f5c5c" stroke-width="1.35" stroke-linejoin="round" marker-end="url(#arr-solid)" opacity="0.88"/>
+<circle cx="788.0" cy="629.0" r="2.6" fill="#0f5c5c"/>
+<path d="M 788.0 629.0 L 801.0 629.0 L 801.0 279.0 L 846.0 279.0" fill="none" stroke="#0f5c5c" stroke-width="1.35" stroke-linejoin="round" marker-end="url(#arr-solid)" opacity="0.88"/>
+<circle cx="385.0" cy="477.0" r="2.6" fill="#0f5c5c"/>
+<path d="M 385.0 477.0 L 406.0 477.0 L 406.0 279.0 L 385.0 279.0" fill="none" stroke="#0f5c5c" stroke-width="1.35" stroke-linejoin="round" marker-end="url(#arr-solid)" opacity="0.88"/>
+<circle cx="385.0" cy="783.0" r="2.6" fill="#0f5c5c"/>
+<path d="M 385.0 783.0 L 414.0 783.0 L 414.0 279.0 L 385.0 279.0" fill="none" stroke="#0f5c5c" stroke-width="1.35" stroke-linejoin="round" marker-end="url(#arr-solid)" opacity="0.88"/>
+<circle cx="443.0" cy="301.0" r="2.6" fill="#0f5c5c"/>
+<path d="M 443.0 301.0 L 422.0 301.0 L 422.0 279.0 L 385.0 279.0" fill="none" stroke="#0f5c5c" stroke-width="1.35" stroke-linejoin="round" marker-end="url(#arr-solid)" opacity="0.88"/>
+<circle cx="1594.0" cy="631.0" r="2.6" fill="#5b3e96"/>
+<path d="M 1594.0 631.0 L 1610.0 631.0 L 1610.0 279.0 L 1594.0 279.0" fill="none" stroke="#5b3e96" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#arr-dashed)" opacity="0.88"/>
+<circle cx="1594.0" cy="827.0" r="2.6" fill="#0f5c5c"/>
+<path d="M 1594.0 827.0 L 1616.0 827.0 L 1616.0 455.0 L 1594.0 455.0" fill="none" stroke="#0f5c5c" stroke-width="1.35" stroke-linejoin="round" marker-end="url(#arr-solid)" opacity="0.88"/>
+<circle cx="1249.0" cy="937.0" r="2.6" fill="#0f5c5c"/>
+<path d="M 1249.0 937.0 L 1204.0 937.0 L 1204.0 206.0 L 430.0 206.0 L 430.0 279.0 L 385.0 279.0" fill="none" stroke="#0f5c5c" stroke-width="1.35" stroke-linejoin="round" marker-end="url(#arr-solid)" opacity="0.88"/>
+<circle cx="1249.0" cy="981.0" r="2.6" fill="#5b3e96"/>
+<path d="M 1249.0 981.0 L 1212.0 981.0 L 1212.0 279.0 L 1191.0 279.0" fill="none" stroke="#5b3e96" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#arr-dashed)" opacity="0.88"/>
+<circle cx="1594.0" cy="1177.0" r="2.6" fill="#0f5c5c"/>
+<path d="M 1594.0 1177.0 L 1622.0 1177.0 L 1622.0 455.0 L 1594.0 455.0" fill="none" stroke="#0f5c5c" stroke-width="1.35" stroke-linejoin="round" marker-end="url(#arr-solid)" opacity="0.88"/>
+<line x1="40" y1="1316" x2="1594" y2="1316" stroke="#d8e0e8" stroke-width="1"/>
+<text x="40" y="1338" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#64748b">重构目标版 · 模块 02 共 9 张核心表（虚线灰头为跨模块引用主表）。</text>
+</svg>

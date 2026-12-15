@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1634" height="920" viewBox="0 0 1634 920">
+<defs>
+<marker id="arr-ov" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c5c"/>
+</marker>
+<filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%">
+  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+</filter>
+</defs>
+<rect width="1634" height="920" fill="#f3f5f7"/>
+<text x="40" y="38" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11" letter-spacing="1.2" fill="#64748b">MARKING SYSTEM V2 / REFACTORED ARCHITECTURE · OVERVIEW</text>
+<text x="40" y="70" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="800" fill="#0f172a">综测系统重构目标架构总览（去 AI · 本研一体化）</text>
+<text x="1594" y="44" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#0f172a">重构方案 / 52 → 33 张表 · 剔除 19 张 · 4 大纯业务模块</text>
+<text x="1594" y="68" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600"><tspan fill="#c2593f">+ 新增 7 处研究生预留字段</tspan><tspan fill="#64748b">   </tspan><tspan fill="#0f766e">△ 规范 2 张科目/成绩表名</tspan><tspan fill="#64748b">   </tspan><tspan fill="#64748b">− 彻底剔除 19 张非核心表</tspan></text>
+<rect x="40.0" y="96" width="506.0" height="86" rx="8" fill="#ffffff" stroke="#d8e0e8" stroke-width="1"/>
+<text x="56.0" y="123" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#0f172a">极致聚焦纯综测</text>
+<text x="530.0" y="122" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.5" font-weight="700" fill="#0f766e">52 → 33 张表</text>
+<text x="56.0" y="146" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#334155">彻底移除 AI 知识库、AI 报告、岗位成长、教师画像、公告与邮件共 19 张表。</text>
+<text x="56.0" y="166" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748b">系统只围绕「组织学籍 → 成绩导入 → 加分审批 → 综测快照」一条主线运行。</text>
+<rect x="564.0" y="96" width="506.0" height="86" rx="8" fill="#ffffff" stroke="#d8e0e8" stroke-width="1"/>
+<text x="580.0" y="123" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#0f172a">平滑兼容研究生综测</text>
+<text x="1054.0" y="122" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.5" font-weight="700" fill="#c2593f">+ 4 类扩展字段</text>
+<text x="580.0" y="146" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#334155">新增 education_level、advisor_id、dimension_scores_json、achievement_code。</text>
+<text x="580.0" y="166" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748b">不增加任何新表，后续上线硕士/博士综测与论文上传可直接配置生效。</text>
+<rect x="1088.0" y="96" width="506.0" height="86" rx="8" fill="#ffffff" stroke="#d8e0e8" stroke-width="1"/>
+<text x="1104.0" y="123" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#0f172a">历史表名与字段清理</text>
+<text x="1578.0" y="122" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11.5" font-weight="700" fill="#6d28d9">subjects / subject_scores</text>
+<text x="1104.0" y="146" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.3" fill="#334155">删掉闲置旧 subjects 表，将现用 subject_rain / subject_score_rain 正式正名。</text>
+<text x="1104.0" y="166" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748b">同步移除 users.SMTP 冗余邮件字段，数据结构更干净易维护。</text>
+<rect x="467" y="224" width="700" height="148" rx="9" fill="#ffffff" stroke="#0f5c5c" stroke-width="1.8" filter="url(#card-shadow)"/>
+<rect x="467" y="224" width="700" height="40" rx="9" fill="#0f5c5c"/>
+<rect x="467" y="252" width="700" height="12" fill="#0f5c5c"/>
+<text x="485" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">01. 用户权限与组织架构（8 张核心主表）</text>
+<text x="1149" y="249" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11" fill="#a7f3d0">CORE HUB · users / students</text>
+<text x="487" y="290" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="12" font-weight="600" fill="#0f172a">users · roles · user_roles · colleges · majors · grades · classes · students</text>
+<text x="487" y="318" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">全系统主数据中心：维护账号角色、院系专业年级班级，以及学生学籍与辅导员/导师归属。</text>
+<rect x="487" y="332" width="445" height="24" rx="4" fill="#ffefe2"/>
+<text x="497" y="348" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#c2593f">+ 预留：classes/students.education_level · students.advisor_id（已移除 users.SMTP）</text>
+<rect x="40" y="444" width="490" height="215" rx="9" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.5" filter="url(#card-shadow)"/>
+<rect x="40" y="444" width="490" height="38" rx="9" fill="#1b2838"/>
+<rect x="40" y="470" width="490" height="12" fill="#1b2838"/>
+<text x="56" y="468" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">02. 学年、课程与成绩导入（9 张）</text>
+<text x="516" y="467" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10" fill="#cbd5e1">ACADEMIC &amp; IMPORT</text>
+<text x="56" y="506" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.8" fill="#0f172a">academic_years · subjects（原 subject_rain）</text>
+<text x="56" y="530" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.8" fill="#0f172a">subject_scores（原 subject_score_rain）</text>
+<text x="56" y="554" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.8" fill="#0f172a">moral / intellectual / physical_education</text>
+<text x="56" y="578" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.8" fill="#0f172a">score_import_batch / item / resource_item</text>
+<line x1="56" y1="610" x2="514" y2="610" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="634" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748b">承载学年字典、单科成绩、三育基础成绩与 Excel 批量导入审计。</text>
+<rect x="572" y="444" width="490" height="215" rx="9" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.5" filter="url(#card-shadow)"/>
+<rect x="572" y="444" width="490" height="38" rx="9" fill="#5b3e96"/>
+<rect x="572" y="470" width="490" height="12" fill="#5b3e96"/>
+<text x="588" y="468" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">03. 综测计算与规则快照（6 张）</text>
+<text x="1048" y="467" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10" fill="#cbd5e1">COMPOSITE ENGINE</text>
+<text x="588" y="506" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.8" fill="#0f172a">composite_score_weights（+ education_level）</text>
+<text x="588" y="530" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.8" fill="#0f172a">composite_subject_configs · second_class_score_rules</text>
+<text x="588" y="554" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.8" fill="#0f172a">composite_physical_full_score_class_rules</text>
+<text x="588" y="578" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.8" fill="#0f172a">composite_score_snapshots（+ dimension_scores_json）· refresh_logs</text>
+<line x1="588" y1="610" x2="1046" y2="610" stroke="#e2e8f0" stroke-width="1"/>
+<text x="588" y="634" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748b">支持本研分层次权重、扩展科研维度分与毫秒级排名快照。</text>
+<rect x="1104" y="444" width="490" height="215" rx="9" fill="#ffffff" stroke="#d8e0e8" stroke-width="1.5" filter="url(#card-shadow)"/>
+<rect x="1104" y="444" width="490" height="38" rx="9" fill="#0f5c5c"/>
+<rect x="1104" y="470" width="490" height="12" fill="#0f5c5c"/>
+<text x="1120" y="468" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">04. 加分模板与申报审批（10 张）</text>
+<text x="1580" y="467" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10" fill="#cbd5e1">EXTRA SCORE WORKFLOW</text>
+<text x="1120" y="506" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.8" fill="#0f172a">extra_score_templates（+ education_level）· groups · items</text>
+<text x="1120" y="530" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.8" fill="#0f172a">level_rules · author_rules · teacher_extra_score_templates</text>
+<text x="1120" y="554" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.8" fill="#0f172a">submission_periods（+ education_level）· windows</text>
+<text x="1120" y="578" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10.8" fill="#0f172a">extra_score_applications（+ achievement_code）· events</text>
+<line x1="1120" y1="610" x2="1578" y2="610" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1120" y="634" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748b">四级加分模板树 + 作者顺位折算 + 成果防重 + 多级审批留痕。</text>
+<path d="M 285 444 L 285 402 L 620 402 L 620 374" fill="none" stroke="#0f5c5c" stroke-width="1.6" marker-end="url(#arr-ov)"/>
+<rect x="372.0" y="386" width="146.0" height="19" rx="4" fill="#ffffff" stroke="#d8e0e8"/>
+<text x="445" y="399" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10" fill="#334155">student_id / user_id</text>
+<path d="M 817 444 L 817 374" fill="none" stroke="#0f5c5c" stroke-width="1.6" marker-end="url(#arr-ov)"/>
+<rect x="685.5" y="402" width="263.0" height="19" rx="4" fill="#ffffff" stroke="#d8e0e8"/>
+<text x="817" y="415" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10" fill="#334155">student_id / major_id / scope_owner_id</text>
+<path d="M 1349 444 L 1349 402 L 1015 402 L 1015 374" fill="none" stroke="#0f5c5c" stroke-width="1.6" marker-end="url(#arr-ov)"/>
+<rect x="1060.0" y="386" width="250.0" height="19" rx="4" fill="#ffffff" stroke="#d8e0e8"/>
+<text x="1185" y="399" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10" fill="#334155">student_id / teacher_id / creator_id</text>
+<path d="M 572 552 L 532 552" fill="none" stroke="#0f5c5c" stroke-width="1.6" marker-end="url(#arr-ov)"/>
+<rect x="511.5" y="530" width="81.0" height="19" rx="4" fill="#ffffff" stroke="#d8e0e8"/>
+<text x="552" y="543" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="10" fill="#334155">subject_id</text>
+<rect x="40" y="706" width="1554" height="148" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="58" y="734" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#c2593f">− 本次重构确认剔除清单（共 19 张非核心表）</text>
+<text x="58" y="764" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#334155">纯 AI 知识库与报告（6 张）：</text>
+<text x="240" y="764" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11" fill="#64748b">knowledge_base · knowledge_document · knowledge_segment · knowledge_chat_log · teacher_ai_reports · student_analysis_records</text>
+<text x="58" y="792" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#334155">强依赖 AI 岗位成长（6 张）：</text>
+<text x="240" y="792" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11" fill="#64748b">weekly_job_recommendations · job_favorites · job_task_cards · job_learning_resources · job_resource_generation_logs · learning_progress</text>
+<text x="58" y="820" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#334155">规则画像与系统外围（7 张）：</text>
+<text x="240" y="820" font-family="'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace" font-size="11" fill="#64748b">teacher_portrait_config · teacher_portrait_rules · announcements · announcement_recipients · system_email · system_setting · 旧 subjects</text>
+<text x="40" y="898" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" fill="#64748b">请继续向后翻页查看 01～04 各业务模块的字段级详细 ER 图（含橙色标出的研究生预留扩展字段）。</text>
+</svg>
