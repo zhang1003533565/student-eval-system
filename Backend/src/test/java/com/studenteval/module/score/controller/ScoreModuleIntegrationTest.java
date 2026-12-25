@@ -67,8 +67,8 @@ class ScoreModuleIntegrationTest {
 
         Long collegeId = createCollege(adminToken, "信息学院");
         Long majorId = createMajor(adminToken, collegeId, "计算机科学");
-        Long classAId = createClass(adminToken, collegeId, majorId, teacherAId, "计科2401", "2024级", "UNDERGRAD");
-        Long classBId = createClass(adminToken, collegeId, majorId, teacherBId, "计科2402", "2024级", "UNDERGRAD");
+        Long classAId = createClass(teacherAToken, collegeId, majorId, teacherAId, "计科2401", "2024级", "UNDERGRAD");
+        Long classBId = createClass(teacherBToken, collegeId, majorId, teacherBId, "计科2402", "2024级", "UNDERGRAD");
 
         Long stuA1Id = createStudent(adminToken, "2401001", "王一", classAId, teacherAId, "STUDENT");
         createStudent(adminToken, "2401002", "王班委", classAId, teacherAId, "COMMITTEE");

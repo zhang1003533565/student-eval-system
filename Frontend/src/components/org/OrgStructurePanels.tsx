@@ -2,8 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { Button, Form, Input, Modal, Popconfirm, Select, Space, Tag, message } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { PlusOutlined } from '@ant-design/icons';
-import { listUserOptionsApi } from '@/api/auth';
-import type { SysUserOption } from '@/api/auth';
 import {
   createClassApi,
   createCollegeApi,
@@ -644,7 +642,6 @@ export function OrgClassPanel({ canManage }: { canManage: boolean }) {
   const [items, setItems] = useState<OrgClassItem[]>([]);
   const [colleges, setColleges] = useState<OrgCollegeItem[]>([]);
   const [majors, setMajors] = useState<OrgMajorItem[]>([]);
-  const [teachers, setTeachers] = useState<SysUserOption[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [size, setSize] = useState(10);
@@ -682,14 +679,12 @@ export function OrgClassPanel({ canManage }: { canManage: boolean }) {
   }, [loadData]);
 
   const loadFormOptions = async () => {
-    const [collegeRes, majorRes, teacherRes] = await Promise.all([
+    const [collegeRes, majorRes] = await Promise.all([
       listCollegesApi({ page: 1, size: 100 }),
       listMajorsApi({ page: 1, size: 100 }),
-      listUserOptionsApi('TEACHER'),
     ]);
     setColleges(collegeRes.data.items);
     setMajors(majorRes.data.items);
-    setTeachers(teacherRes.data);
   };
 
   const openModal = async (record: OrgClassItem | null) => {
@@ -704,7 +699,6 @@ export function OrgClassPanel({ canManage }: { canManage: boolean }) {
       form.setFieldsValue({
         collegeId: record.collegeId,
         majorId: record.majorId,
-        teacherId: record.teacherId,
         name: record.name,
         grade: record.grade,
         educationLevel: record.educationLevel,
@@ -884,16 +878,6 @@ export function OrgClassPanel({ canManage }: { canManage: boolean }) {
           </Form.Item>
           <Form.Item name="educationLevel" label="培养层次" rules={[{ required: true, message: '请选择培养层次' }]}>
             <Select disabled={submitting} options={EDUCATION_LEVEL_OPTIONS} />
-          </Form.Item>
-          <Form.Item name="teacherId" label="负责辅导员">
-            <Select
-              allowClear
-              disabled={submitting}
-              options={teachers.map((t) => ({
-                label: t.nickname ? `${t.nickname} (${t.username})` : t.username,
-                value: t.id,
-              }))}
-            />
           </Form.Item>
         </Form>
       </Modal>

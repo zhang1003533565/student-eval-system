@@ -162,28 +162,28 @@ public class OrgStructureController {
         ));
     }
 
-    @Operation(summary = "新增班级", description = "允许角色：ADMIN")
-    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "新增班级", description = "允许角色：TEACHER（自动绑定为当前登录辅导员本人）")
+    @PreAuthorize("hasRole('TEACHER')")
     @PostMapping("/classes")
     public ApiResponse<OrgClassListItemResponse> createClass(@Valid @RequestBody OrgClassRequest request) {
-        return ApiResponse.ok("班级创建成功", orgStructureService.createClass(request));
+        return ApiResponse.ok("班级创建成功", orgStructureService.createClass(SecurityUtils.requireCurrentUser(), request));
     }
 
-    @Operation(summary = "修改班级", description = "允许角色：ADMIN")
-    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "修改班级", description = "允许角色：TEACHER（仅允许修改本人负责的班级）")
+    @PreAuthorize("hasRole('TEACHER')")
     @PutMapping("/classes/{id}")
     public ApiResponse<OrgClassListItemResponse> updateClass(
             @PathVariable Long id,
             @Valid @RequestBody OrgClassRequest request
     ) {
-        return ApiResponse.ok("班级更新成功", orgStructureService.updateClass(id, request));
+        return ApiResponse.ok("班级更新成功", orgStructureService.updateClass(SecurityUtils.requireCurrentUser(), id, request));
     }
 
-    @Operation(summary = "软删除班级", description = "允许角色：ADMIN；存在在籍学生时禁止删除")
-    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "软删除班级", description = "允许角色：TEACHER（仅允许删除本人负责的班级；存在在籍学生时禁止删除）")
+    @PreAuthorize("hasRole('TEACHER')")
     @DeleteMapping("/classes/{id}")
     public ApiResponse<Void> deleteClass(@PathVariable Long id) {
-        orgStructureService.deleteClass(id);
+        orgStructureService.deleteClass(SecurityUtils.requireCurrentUser(), id);
         return ApiResponse.ok("班级已删除", null);
     }
 }

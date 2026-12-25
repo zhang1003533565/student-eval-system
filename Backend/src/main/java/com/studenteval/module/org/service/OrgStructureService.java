@@ -259,7 +259,7 @@ public class OrgStructureService {
     }
 
     @Transactional
-    public OrgClassListItemResponse createClass(OrgClassRequest request) {
+    public OrgClassListItemResponse createClass(AuthenticatedUser currentUser, OrgClassRequest request) {
         OrgCollege college = collegeRepository.findByIdAndDeletedAtIsNull(request.collegeId())
                 .orElseThrow(() -> new BusinessException(404, HttpStatus.NOT_FOUND, "所属学院不存在"));
         OrgMajor major = majorRepository.findByIdAndDeletedAtIsNull(request.majorId())
@@ -272,12 +272,13 @@ public class OrgStructureService {
         if (classRepository.existsByNameAndGradeAndDeletedAtIsNull(name, grade)) {
             throw new BusinessException(409, HttpStatus.CONFLICT, "同年级已存在同名班级: " + name);
         }
-        String teacherName = resolveTeacherName(request.teacherId());
+        Long ownerTeacherId = currentUser.userId();
+        String teacherName = resolveTeacherName(ownerTeacherId);
 
         OrgClass entity = new OrgClass();
         entity.setCollegeId(college.getId());
         entity.setMajorId(major.getId());
-        entity.setTeacherId(request.teacherId());
+        entity.setTeacherId(ownerTeacherId);
         entity.setName(name);
         entity.setGrade(grade);
         entity.setEducationLevel(request.educationLevel());
@@ -292,9 +293,12 @@ public class OrgStructureService {
     }
 
     @Transactional
-    public OrgClassListItemResponse updateClass(Long id, OrgClassRequest request) {
+    public OrgClassListItemResponse updateClass(AuthenticatedUser currentUser, Long id, OrgClassRequest request) {
         OrgClass entity = classRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new BusinessException(404, HttpStatus.NOT_FOUND, "班级不存在"));
+        if (!Objects.equals(entity.getTeacherId(), currentUser.userId())) {
+            throw new BusinessException(403, HttpStatus.FORBIDDEN, "仅允许修改本人负责的班级");
+        }
         OrgCollege college = collegeRepository.findByIdAndDeletedAtIsNull(request.collegeId())
                 .orElseThrow(() -> new BusinessException(404, HttpStatus.NOT_FOUND, "所属学院不存在"));
         OrgMajor major = majorRepository.findByIdAndDeletedAtIsNull(request.majorId())
@@ -307,11 +311,12 @@ public class OrgStructureService {
         if (classRepository.existsByNameAndGradeAndIdNotAndDeletedAtIsNull(name, grade, id)) {
             throw new BusinessException(409, HttpStatus.CONFLICT, "同年级已存在同名班级: " + name);
         }
-        String teacherName = resolveTeacherName(request.teacherId());
+        Long ownerTeacherId = currentUser.userId();
+        String teacherName = resolveTeacherName(ownerTeacherId);
 
         entity.setCollegeId(college.getId());
         entity.setMajorId(major.getId());
-        entity.setTeacherId(request.teacherId());
+        entity.setTeacherId(ownerTeacherId);
         entity.setName(name);
         entity.setGrade(grade);
         entity.setEducationLevel(request.educationLevel());
@@ -326,9 +331,12 @@ public class OrgStructureService {
     }
 
     @Transactional
-    public void deleteClass(Long id) {
+    public void deleteClass(AuthenticatedUser currentUser, Long id) {
         OrgClass entity = classRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new BusinessException(404, HttpStatus.NOT_FOUND, "班级不存在"));
+        if (!Objects.equals(entity.getTeacherId(), currentUser.userId())) {
+            throw new BusinessException(403, HttpStatus.FORBIDDEN, "仅允许删除本人负责的班级");
+        }
         if (studentRepository.existsByClassIdAndDeletedAtIsNull(id)) {
             throw new BusinessException(409, HttpStatus.CONFLICT, "该班级下存在在籍学生，禁止删除");
         }

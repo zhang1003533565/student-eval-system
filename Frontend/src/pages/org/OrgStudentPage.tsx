@@ -27,6 +27,8 @@ import {
   OrgGradePanel,
   OrgMajorPanel,
 } from '@/components/org/OrgStructurePanels';
+import { StudentProfilePanel } from '@/components/org/StudentProfilePanel';
+import { SystemUserPanel } from '@/components/system/SystemUserPanel';
 import { useAuth } from '@/stores/authStore';
 import type { EducationLevel, RoleCode } from '@/types/common';
 
@@ -391,6 +393,7 @@ export function OrgStudentPage() {
   const [activeTab, setActiveTab] = useState('students');
 
   const isAdmin = user?.role === 'ADMIN';
+  const isStudent = user?.role === 'STUDENT';
   const canManageStudents = user?.role === 'ADMIN' || user?.role === 'TEACHER';
 
   const tabItems = useMemo(() => {
@@ -405,11 +408,16 @@ export function OrgStudentPage() {
       list.push({
         key: 'classes',
         label: '班级管理',
-        children: <OrgClassPanel canManage={isAdmin} />,
+        children: <OrgClassPanel canManage={user?.role === 'TEACHER'} />,
       });
     }
     if (isAdmin) {
       list.push(
+        {
+          key: 'users',
+          label: '教师与账号',
+          children: <SystemUserPanel />,
+        },
         {
           key: 'colleges',
           label: '学院管理',
@@ -429,6 +437,10 @@ export function OrgStudentPage() {
     }
     return list;
   }, [isAdmin, canManageStudents, user?.role]);
+
+  if (isStudent) {
+    return <StudentProfilePanel />;
+  }
 
   return (
     <BasePageTabs

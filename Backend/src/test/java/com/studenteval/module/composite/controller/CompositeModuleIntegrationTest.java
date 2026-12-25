@@ -92,8 +92,8 @@ class CompositeModuleIntegrationTest {
         // 2. Setup org: 2 undergrads + 1 master
         Long collegeId = createCollege(adminToken, "理学院");
         Long majorId = createMajor(adminToken, collegeId, "应用数学");
-        Long ugClassId = createClass(adminToken, collegeId, majorId, teacherId, "数学2401", "2024级", "UNDERGRAD");
-        Long masterClassId = createClass(adminToken, collegeId, majorId, teacherId, "数学研2401", "2024级", "MASTER");
+        Long ugClassId = createClass(teacherToken, collegeId, majorId, teacherId, "数学2401", "2024级", "UNDERGRAD");
+        Long masterClassId = createClass(teacherToken, collegeId, majorId, teacherId, "数学研2401", "2024级", "MASTER");
 
         Long ug1Id = createStudent(adminToken, "2480001", "本科甲", ugClassId, teacherId, "UNDERGRAD");
         Long ug2Id = createStudent(adminToken, "2480002", "本科乙", ugClassId, teacherId, "UNDERGRAD");

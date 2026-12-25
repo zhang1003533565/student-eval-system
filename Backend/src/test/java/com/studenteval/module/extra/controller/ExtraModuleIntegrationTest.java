@@ -48,8 +48,8 @@ class ExtraModuleIntegrationTest {
 
         Long collegeId = createCollege(adminToken, "人工智能学院");
         Long majorId = createMajor(adminToken, collegeId, "人工智能");
-        Long classAId = createClass(adminToken, collegeId, majorId, teacherAId, "智科2401", "2024级", "UNDERGRAD");
-        Long classBId = createClass(adminToken, collegeId, majorId, teacherBId, "智科2402", "2024级", "UNDERGRAD");
+        Long classAId = createClass(teacherAToken, collegeId, majorId, teacherAId, "智科2401", "2024级", "UNDERGRAD");
+        Long classBId = createClass(teacherBToken, collegeId, majorId, teacherBId, "智科2402", "2024级", "UNDERGRAD");
 
         createStudent(adminToken, "2490001", "林同学", classAId, teacherAId, "UNDERGRAD", "STUDENT");
         createStudent(adminToken, "2490002", "林班委", classAId, teacherAId, "UNDERGRAD", "COMMITTEE");

@@ -65,12 +65,62 @@ class OrgModuleIntegrationTest {
                         .content(objectMapper.writeValueAsString(Map.of("name", "非法学院"))))
                 .andExpect(status().isForbidden());
 
-        // Admin creates college -> major -> grade -> two classes
+        // Admin creates college -> major -> grade; ADMIN is read-only for classes (403 on write)
         Long collegeId = createCollege(adminToken, "计算机学院");
         Long majorId = createMajor(adminToken, collegeId, "软件工程");
         Long gradeId = createGrade(adminToken, "2024级");
-        Long classAId = createClass(adminToken, collegeId, majorId, teacherAId, "软工2401", "2024级", "UNDERGRAD");
-        Long classBId = createClass(adminToken, collegeId, majorId, teacherBId, "软工研2401", "2024级", "MASTER");
+
+        mockMvc.perform(post("/api/org/classes")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "collegeId", collegeId,
+                                "majorId", majorId,
+                                "name", "管理员越权建班",
+                                "grade", "2024级",
+                                "educationLevel", "UNDERGRAD"
+                        ))))
+                .andExpect(status().isForbidden());
+
+        // Teachers create their own classes (always bound to self even if another teacherId is passed)
+        Long classAId = createClass(teacherAToken, collegeId, majorId, teacherBId, "软工2401", "2024级", "UNDERGRAD");
+        Long classBId = createClass(teacherBToken, collegeId, majorId, teacherBId, "软工研2401", "2024级", "MASTER");
+
+        // ADMIN can view all classes (read-only), but cannot update or delete classes (403)
+        mockMvc.perform(get("/api/org/classes")
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(2));
+        mockMvc.perform(put("/api/org/classes/" + classAId)
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "collegeId", collegeId,
+                                "majorId", majorId,
+                                "name", "管理员越权改班",
+                                "grade", "2024级",
+                                "educationLevel", "UNDERGRAD"
+                        ))))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(delete("/api/org/classes/" + classAId)
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isForbidden());
+
+        // Cross-teacher protection: teacherA cannot update or delete teacherB's class (403)
+        mockMvc.perform(put("/api/org/classes/" + classBId)
+                        .header("Authorization", "Bearer " + teacherAToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "collegeId", collegeId,
+                                "majorId", majorId,
+                                "name", "跨老师越权改班",
+                                "grade", "2024级",
+                                "educationLevel", "MASTER"
+                        ))))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(delete("/api/org/classes/" + classBId)
+                        .header("Authorization", "Bearer " + teacherAToken))
+                .andExpect(status().isForbidden());
 
         // Soft delete protections: college/major/grade cannot be deleted while referenced
         mockMvc.perform(delete("/api/org/colleges/" + collegeId)
@@ -91,9 +141,9 @@ class OrgModuleIntegrationTest {
         // 3) graduate student in classB (managed by teacherB, advisor is teacherA!)
         Long gradStudentId = createStudent(adminToken, "20249001", "赵硕士", classBId, teacherBId, teacherAId, "MASTER", "STUDENT");
 
-        // Class with active students cannot be deleted
+        // Class with active students cannot be deleted by its owner teacher (409)
         mockMvc.perform(delete("/api/org/classes/" + classAId)
-                        .header("Authorization", "Bearer " + adminToken))
+                        .header("Authorization", "Bearer " + teacherAToken))
                 .andExpect(status().isConflict());
 
         // 1. ADMIN sees all 3 students
